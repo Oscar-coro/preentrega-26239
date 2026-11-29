@@ -41,10 +41,17 @@
       <h3>Tu carrito</h3>
       <div id="lista-carrito"></div>
 
-      <p class="total">Total: <span id="total-carrito">$0</span></p>
-      <button class="boton-secundario" onclick="vaciarCarrito(); mostrarCarrito();">
-        <i class="fa-solid fa-trash"></i> Vaciar carrito
-      </button>
+      <p class="total">Total en pesos: <span id="total-pesos">$0</span></p>
+      <p class="total">Total en dólares: <span id="total-dolares">US$ 0,00</span></p>
+      <!-- Botones de abajo del carrito: volver a la tienda y vaciar -->
+      <div class="acciones-carrito">
+        <a href="Tienda.html" class="boton-contorno">
+          <i class="fa-solid fa-store"></i> Seguir explorando la tienda
+        </a>
+        <button class="boton-secundario" onclick="vaciarCarrito(); mostrarCarrito();">
+          <i class="fa-solid fa-trash"></i> Vaciar carrito
+        </button>
+      </div>
     </section>
 
     <!-- Columna 2: datos del comprador -->

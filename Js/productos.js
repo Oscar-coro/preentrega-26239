@@ -6,6 +6,7 @@ const productos = [
     descripcion: "Análisis de proyectos y optimización de procesos.",
     precio: 30000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-cogs"
   },
   {
@@ -15,12 +16,9 @@ const productos = [
     descripcion: "Consolidación y armado de bases de datos",
     precio: 35000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-chart-line"
-<<<<<<< HEAD
   },
-=======
-   },
->>>>>>> 86eaacb0e404c1582b1f85695cf541270cb24c0c
   {
     id: 3,
     nombre: "Recursos Humanos",
@@ -28,6 +26,7 @@ const productos = [
     descripcion: "Gestión de personal, capacitación y desarrollo",
     precio: 35000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-users"
   },
   {
@@ -37,19 +36,17 @@ const productos = [
     descripcion: "Proteger sistemas y datos en ciberseguridad",
     precio: 35000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-shield-alt"
   },
   {
     id: 5,
     nombre: "Desarrollo de Software",
     categoria: "Desarrollo",
-<<<<<<< HEAD
     descripcion: "Aplicaciones y herramientas personalizadas",
-=======
-    descripcion: "Aplicaciones y herramientes personalizadas",
->>>>>>> 86eaacb0e404c1582b1f85695cf541270cb24c0c
     precio: 35000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-code"
   },
   {
@@ -59,6 +56,7 @@ const productos = [
     descripcion: "Estrategias y alianzas para la expansión de ventas",
     precio: 35000,
     unidad: "hora",
+    tipo: "servicio",
     icono: "fas fa-handshake"
   }
 

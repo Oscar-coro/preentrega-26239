@@ -41,6 +41,7 @@ function agregarProducto(id) {
   } else {
     carrito.push({
       id: producto.id,
+      tipo: producto.tipo,
       nombre: producto.nombre,
       precio: producto.precio,
       unidad: 1
@@ -99,16 +100,24 @@ function vaciarCarrito() {
   guardarCarrito([]);
 }
 
-// Suma precio x cantidad de cada producto.
-function calcularTotal() {
+// Suma por separado: servicios en pesos, productos de la tienda en dólares.
+// Devuelve un objeto con los dos totales: { pesos: ..., dolares: ... }
+function calcularTotales() {
   const carrito = obtenerCarrito();
-  let total = 0;
+  let pesos = 0;
+  let dolares = 0;
 
   for (let i = 0; i < carrito.length; i++) {
-    total = total + carrito[i].precio * carrito[i].unidad;
+    const subtotal = carrito[i].precio * carrito[i].unidad;
+
+    if (carrito[i].tipo === "producto") {
+      dolares = dolares + subtotal;
+    } else {
+      pesos = pesos + subtotal;     // servicios (y los ítems viejos sin tipo)
+    }
   }
 
-  return total;
+  return { pesos: pesos, dolares: dolares };
 }
 
 // Cuenta cuantas unidades hay en total en el carrito.
@@ -132,6 +141,14 @@ function actualizarContador() {
 // Convierte 18900 en "$18.900"
 function formatearPrecio(numero) {
   return "$" + numero.toLocaleString("es-AR");
+}
+
+// Convierte 109.95 en "US$ 109,95" (siempre con 2 decimales)
+function formatearDolares(numero) {
+  return "US$ " + numero.toLocaleString("es-AR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 }
 
 // Apenas carga la pagina, actualizamos el contador del header.
